@@ -571,6 +571,16 @@
   }
   @keyframes cfGlow{ 0%,100%{ opacity:.22; transform:scale(.97); } 50%{ opacity:.95; transform:scale(1.07); } }
   @media (prefers-reduced-motion: reduce){ .nav-cat.cat-gold, .btn-primary.cat-gold{ animation:none; } .cat-gold::before{ animation:none; opacity:.5; } }
+  .mail-menu{ display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:-2px; }
+  .mail-menu[hidden]{ display:none; }
+  .mail-menu-t{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em; }
+  .mail-opts{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .mail-opt{
+    appearance:none; font:600 13px 'Space Grotesk',sans-serif; color:var(--text); background:var(--bg-alt); border:1px solid var(--border);
+    border-radius:999px; padding:9px 16px; cursor:pointer; transition:border-color .2s, transform .2s, background .2s;
+  }
+  .mail-opt:hover{ border-color:var(--cyan); background:var(--surface-hi); transform:translateY(-1px); }
+  .mail-opt:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
   /* ---------- process ---------- */
   .process-list{ display:flex; flex-direction:column; }
   .process-item{
@@ -1123,7 +1133,16 @@
         <h2>¿Hay alguna tarea repetitiva o tediosa que podemos mejorar?</h2>
         <p>Conversemos sobre el problema operativo, no sobre la tecnología. Lo demás lo resolvemos nosotros.</p>
         <div class="mail-cta">
-          <a href="mailto:contacto@customflow.cl?subject=Solicitud%20de%20contacto%20-%20Custom%20Flow&amp;body=Hola%20equipo%20de%20Custom%20Flow%2C%0D%0A%0D%0AMe%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20y%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios.%0D%0A%0D%0AMi%20nombre%3A%0D%0AEmpresa%20o%20negocio%3A%0D%0ATel%C3%A9fono%3A%0D%0AQu%C3%A9%20proceso%20o%20tarea%20me%20gustar%C3%ADa%20mejorar%3A%0D%0A%0D%0AGracias.%0D%0A%0D%0A---%0D%0AAcepto%20los%20T%C3%A9rminos%20y%20Condiciones%20y%20la%20Pol%C3%ADtica%20de%20Privacidad%20de%20Custom%20Flow%20SpA%20%28versi%C3%B3n%201.0%2C%2031%20de%20octubre%20de%202026%29%20y%20consiento%20el%20tratamiento%20de%20los%20datos%20de%20este%20mensaje%20para%20responder%20mi%20consulta." class="btn-primary">Escribir a Custom Flow <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="mailto:contacto@customflow.cl?subject=Solicitud%20de%20contacto%20-%20Custom%20Flow&amp;body=Hola%20equipo%20de%20Custom%20Flow%2C%0D%0A%0D%0AMe%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20y%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios.%0D%0A%0D%0AMi%20nombre%3A%0D%0AEmpresa%20o%20negocio%3A%0D%0ATel%C3%A9fono%3A%0D%0AQu%C3%A9%20proceso%20o%20tarea%20me%20gustar%C3%ADa%20mejorar%3A%0D%0A%0D%0AGracias.%0D%0A%0D%0A---%0D%0AAcepto%20los%20T%C3%A9rminos%20y%20Condiciones%20y%20la%20Pol%C3%ADtica%20de%20Privacidad%20de%20Custom%20Flow%20SpA%20%28versi%C3%B3n%201.0%2C%2031%20de%20octubre%20de%202026%29%20y%20consiento%20el%20tratamiento%20de%20los%20datos%20de%20este%20mensaje%20para%20responder%20mi%20consulta." class="btn-primary" id="mailBtn" aria-controls="mailMenu" aria-expanded="false">Escribir a Custom Flow <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="mail-menu" id="mailMenu" hidden>
+            <span class="mail-menu-t">Elige cómo escribirnos</span>
+            <div class="mail-opts">
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contacto@customflow.cl&amp;su=Solicitud%20de%20contacto%20-%20Custom%20Flow&amp;body=Hola%20equipo%20de%20Custom%20Flow%2C%0A%0AMe%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20y%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios.%0A%0AMi%20nombre%3A%0AEmpresa%20o%20negocio%3A%0ATel%C3%A9fono%3A%0AQu%C3%A9%20proceso%20o%20tarea%20me%20gustar%C3%ADa%20mejorar%3A%0A%0AGracias.%0A%0A---%0AAcepto%20los%20T%C3%A9rminos%20y%20Condiciones%20y%20la%20Pol%C3%ADtica%20de%20Privacidad%20de%20Custom%20Flow%20SpA%20%28versi%C3%B3n%201.0%2C%2031%20de%20octubre%20de%202026%29%20y%20consiento%20el%20tratamiento%20de%20los%20datos%20de%20este%20mensaje%20para%20responder%20mi%20consulta." target="_blank" rel="noopener" class="mail-opt">Gmail</a>
+              <a href="https://outlook.live.com/mail/0/deeplink/compose?to=contacto@customflow.cl&amp;subject=Solicitud%20de%20contacto%20-%20Custom%20Flow&amp;body=Hola%20equipo%20de%20Custom%20Flow%2C%0A%0AMe%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20y%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios.%0A%0AMi%20nombre%3A%0AEmpresa%20o%20negocio%3A%0ATel%C3%A9fono%3A%0AQu%C3%A9%20proceso%20o%20tarea%20me%20gustar%C3%ADa%20mejorar%3A%0A%0AGracias.%0A%0A---%0AAcepto%20los%20T%C3%A9rminos%20y%20Condiciones%20y%20la%20Pol%C3%ADtica%20de%20Privacidad%20de%20Custom%20Flow%20SpA%20%28versi%C3%B3n%201.0%2C%2031%20de%20octubre%20de%202026%29%20y%20consiento%20el%20tratamiento%20de%20los%20datos%20de%20este%20mensaje%20para%20responder%20mi%20consulta." target="_blank" rel="noopener" class="mail-opt">Outlook</a>
+              <a href="mailto:contacto@customflow.cl?subject=Solicitud%20de%20contacto%20-%20Custom%20Flow&amp;body=Hola%20equipo%20de%20Custom%20Flow%2C%0D%0A%0D%0AMe%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20y%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios.%0D%0A%0D%0AMi%20nombre%3A%0D%0AEmpresa%20o%20negocio%3A%0D%0ATel%C3%A9fono%3A%0D%0AQu%C3%A9%20proceso%20o%20tarea%20me%20gustar%C3%ADa%20mejorar%3A%0D%0A%0D%0AGracias.%0D%0A%0D%0A---%0D%0AAcepto%20los%20T%C3%A9rminos%20y%20Condiciones%20y%20la%20Pol%C3%ADtica%20de%20Privacidad%20de%20Custom%20Flow%20SpA%20%28versi%C3%B3n%201.0%2C%2031%20de%20octubre%20de%202026%29%20y%20consiento%20el%20tratamiento%20de%20los%20datos%20de%20este%20mensaje%20para%20responder%20mi%20consulta." class="mail-opt">Mi app de correo</a>
+              <button type="button" class="mail-opt" id="mailCopy">Copiar correo</button>
+            </div>
+          </div>
           <p class="consent-note">Se abrirá tu aplicación de correo con un borrador listo para completar y enviar. Al escribirnos aceptas los <a href="terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>. Si no se abre, escríbenos a <a href="mailto:contacto@customflow.cl">contacto@customflow.cl</a>.</p>
         </div>
       </div>
@@ -1398,6 +1417,26 @@
 })();
 </script>
 
+<script>
+(function(){
+  var btn=document.getElementById('mailBtn'), menu=document.getElementById('mailMenu'), cp=document.getElementById('mailCopy');
+  if(!btn||!menu) return;
+  var desktop=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  btn.addEventListener('click',function(e){
+    if(!desktop) return;
+    e.preventDefault();
+    var open=menu.hasAttribute('hidden');
+    if(open){ menu.removeAttribute('hidden'); } else { menu.setAttribute('hidden',''); }
+    btn.setAttribute('aria-expanded',String(open));
+  });
+  cp.addEventListener('click',function(){
+    var t='contacto@customflow.cl';
+    function ok(){ cp.textContent='Copiado ✓'; setTimeout(function(){ cp.textContent='Copiar correo'; },2000); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ cp.textContent=t; }); }
+    else { cp.textContent=t; }
+  });
+})();
+</script>
 <div class="ck" id="ck" role="dialog" aria-modal="false" aria-labelledby="ckT" hidden>
   <h2 id="ckT">Tu privacidad, tu decisión</h2>
   <p>Este sitio usa solo el almacenamiento técnico necesario para funcionar y recordar esta elección. Las cookies opcionales (medición de uso) <strong>están desactivadas</strong> y solo se activarían si las aceptas. Más información en la <a href="privacidad.html#cookies">Política de Privacidad</a>.</p>
